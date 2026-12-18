@@ -21,7 +21,7 @@ defaults:
 jobs:
   forecast:
     runs-on: windows-latest   # same maths library as the laptop: inputs identical to the last digit (8D)
-    timeout-minutes: 30
+    timeout-minutes: 60   # a normal run took ~30 min by mid-December (publish grows with the archive); 30 cut runs off
     env:
       SLOT: ${{ vars.STATE_SLOT == 'live' && 'live' || 'shadow' }}
       STORE: data/store/${{ vars.STATE_SLOT == 'live' && 'live' || 'shadow' }}.sqlite
