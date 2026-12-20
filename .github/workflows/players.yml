@@ -36,4 +36,5 @@ jobs:
           python -m web.publisher.players
           node web/scripts/upload-snapshot.mjs history
       - name: Save the photo cache
-        run: node web/scripts/state.mjs pack raw data/raw
+        # The ITF pages have their own archive (itfraw); kept out of this one, as in forecast.yml.
+        run: node web/scripts/state.mjs pack raw data/raw --exclude data/raw/flashscore --exclude data/raw/tennisexplorer --exclude data/raw/itf
